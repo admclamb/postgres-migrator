@@ -20,8 +20,8 @@ public class LogTemplateTests
     public void Render_SubstitutesArgumentsInOrder()
     {
         Assert.Equal(
-            "Applied init.sql to stackduel",
-            LogTemplate.Render("Applied {Script} to {Database}", ["init.sql", "stackduel"])
+            "Applied init.sql to migrator",
+            LogTemplate.Render("Applied {Script} to {Database}", ["init.sql", "migrator"])
         );
     }
 

@@ -89,7 +89,7 @@ public class NewScriptCommandTests
     [Fact]
     public void CreateScript_ThrowsWhenTheGroupDirectoryIsMissing()
     {
-        string missing = Path.Combine(Path.GetTempPath(), $"stackduel-missing-{Guid.NewGuid():N}");
+        string missing = Path.Combine(Path.GetTempPath(), $"migrator-missing-{Guid.NewGuid():N}");
 
         Assert.Throws<DirectoryNotFoundException>(() => NewScriptCommand.CreateScript(missing, "anything", March));
     }

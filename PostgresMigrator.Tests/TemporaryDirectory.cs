@@ -4,7 +4,7 @@ internal sealed class TemporaryDirectory : IDisposable
 {
     public TemporaryDirectory()
     {
-        Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"stackduel-tests-{Guid.NewGuid():N}");
+        Path = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"migrator-tests-{Guid.NewGuid():N}");
 
         Directory.CreateDirectory(Path);
     }

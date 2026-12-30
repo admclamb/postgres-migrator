@@ -5,8 +5,8 @@ namespace PostgresMigrator.Tests;
 public class ConnectionStringResolverTests
 {
     private const string EnvironmentVariable = "ConnectionStrings__DefaultConnection";
-    private const string FromEnvironment = "Host=from-environment;Database=stackduel;Username=postgres;Password=secret";
-    private const string FromCommandLine = "Host=explicit;Database=stackduel;Username=postgres;Password=secret";
+    private const string FromEnvironment = "Host=from-environment;Database=migrator;Username=postgres;Password=secret";
+    private const string FromCommandLine = "Host=explicit;Database=migrator;Username=postgres;Password=secret";
 
     [Fact]
     public void Resolve_PrefersTheCommandLineOverTheEnvironment()
