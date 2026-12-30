@@ -1,0 +1,43 @@
+using PostgresMigrator.Migrations;
+using Spectre.Console;
+
+namespace PostgresMigrator.Commands;
+
+internal static class GroupSelection
+{
+    public static bool TryResolve(
+        string[] requestedNames,
+        IReadOnlyList<ScriptGroup> allowed,
+        out IReadOnlyList<ScriptGroup> selected
+    )
+    {
+        if (requestedNames.Length == 0)
+        {
+            selected = allowed;
+            return true;
+        }
+
+        List<ScriptGroup> resolved = [];
+
+        foreach (string name in requestedNames)
+        {
+            var match = allowed.FirstOrDefault(group => group.Name.Equals(name, StringComparison.OrdinalIgnoreCase));
+
+            if (match is null)
+            {
+                string accepted = string.Join(", ", allowed.Select(group => group.Name));
+
+                AnsiConsole.MarkupLine(
+                    $"[red]Unknown group '{Markup.Escape(name)}'.[/] This command accepts: {accepted}"
+                );
+                selected = [];
+                return false;
+            }
+
+            resolved.Add(match);
+        }
+
+        selected = [.. allowed.Where(resolved.Contains)];
+        return true;
+    }
+}

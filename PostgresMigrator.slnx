@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="PostgresMigrator.Tests/PostgresMigrator.Tests.csproj" />
+  <Project Path="PostgresMigrator/PostgresMigrator.csproj" />
+</Solution>
