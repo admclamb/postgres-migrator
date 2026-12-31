@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 jobs:
   publish:
@@ -23,6 +23,10 @@ jobs:
       - run: dotnet build --configuration Release -warnaserror
       - run: dotnet test --solution PostgresMigrator.slnx --configuration Release --no-build
       - run: dotnet pack PostgresMigrator --configuration Release --output packages -p:Version="${GITHUB_REF_NAME#v}"
-      - run: dotnet nuget push "packages/*.nupkg" --source https://nuget.pkg.github.com/admclamb/index.json --api-key "$GITHUB_TOKEN"
+      - uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # v1.2.0
+        id: nuget
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - run: dotnet nuget push "packages/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key "$NUGET_API_KEY"
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          NUGET_API_KEY: ${{ steps.nuget.outputs.NUGET_API_KEY }}

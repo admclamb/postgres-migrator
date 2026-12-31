@@ -92,4 +92,8 @@ The tests need Docker.
 
 ## Release
 
-Push a tag such as `v1.0.0`. The release workflow publishes that version to GitHub Packages.
+Push a tag such as `v1.0.0`. The release workflow publishes that version to nuget.org.
+
+It signs in with [trusted publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing), so
+there is no API key to store. That needs a policy on nuget.org for this repository and `release.yml`, and
+a `NUGET_USER` repository variable with the nuget.org username.
